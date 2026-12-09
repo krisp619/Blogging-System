@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Django Journal | Ideas worth your time{% endblock %}
+
+{% block content %}
+<div class="home-page">
+  {% for post in featured_posts %}
+    {% if forloop.first %}
+    <article class="lead-story">
+      {% if post.featured_image %}
+      <img class="lead-story__image" src="{{ post.featured_image.url }}" alt="" fetchpriority="high">
+      {% endif %}
+      <div class="lead-story__content">
+        <p class="eyebrow"><span class="eyebrow__tag">The cover story</span>{{ post.category }}</p>
+        <h1>{{ post.title }}</h1>
+        <p class="lead-story__summary">{{ post.short_description|truncatewords:28 }}</p>
+        <a class="text-link text-link--light" href="{% url 'blogs' post.slug %}">Read the story <span aria-hidden="true">↗</span></a>
+        <p class="lead-story__meta">By {{ post.author }} <span aria-hidden="true">·</span> {{ post.created_at|date:"F j, Y" }}</p>
+      </div>
+      <span class="lead-story__index" aria-hidden="true">01</span>
+    </article>
+    {% endif %}
+  {% endfor %}
+
+  <section class="story-section" aria-labelledby="featured-heading">
+    <header class="section-heading">
+      <div>
+        <p class="eyebrow">A few good reads</p>
+        <h2 id="featured-heading">Featured stories</h2>
+      </div>
+      <span class="section-heading__note">Selected by our editors</span>
+    </header>
+    <div class="featured-grid">
+      {% for post in featured_posts %}
+        {% if not forloop.first %}
+        <article class="story-card">
+          <a class="story-card__image-link" href="{% url 'blogs' post.slug %}" aria-label="Read {{ post.title }}">
+            {% if post.featured_image %}
+            <img class="story-card__image" src="{{ post.featured_image.url }}" alt="" loading="lazy">
+            {% else %}
+            <span class="story-card__image story-card__image--empty" aria-hidden="true">DJ</span>
+            {% endif %}
+          </a>
+          <div class="story-card__body">
+            <p class="story-card__category">{{ post.category }}</p>
+            <h3><a href="{% url 'blogs' post.slug %}">{{ post.title }}</a></h3>
+            <p class="story-card__summary">{{ post.short_description|truncatewords:22 }}</p>
+            <p class="story-card__meta">{{ post.author }} <span aria-hidden="true">·</span> {{ post.created_at|date:"M j, Y" }}</p>
+          </div>
+        </article>
+        {% endif %}
+      {% empty %}
+      <p class="empty-state">No featured stories yet. Check back soon.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="story-section recent-section" aria-labelledby="recent-heading">
+    <header class="section-heading">
+      <div>
+        <p class="eyebrow">Fresh from the journal</p>
+        <h2 id="recent-heading">Recent articles</h2>
+      </div>
+    </header>
+    <div class="recent-layout">
+      <div class="recent-list">
+        {% for post in posts %}
+        <article class="recent-story">
+          <span class="recent-story__number" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+          <div>
+            <p class="story-card__category">{{ post.category }}</p>
+            <h3><a href="{% url 'blogs' post.slug %}">{{ post.title }}</a></h3>
+            <p class="story-card__summary">{{ post.short_description|truncatewords:24 }}</p>
+            <p class="story-card__meta">{{ post.author }} <span aria-hidden="true">·</span> {{ post.created_at|date:"M j, Y" }}</p>
+          </div>
+          <a class="recent-story__arrow" href="{% url 'blogs' post.slug %}" aria-label="Read {{ post.title }}">↗</a>
+        </article>
+        {% empty %}
+        <p class="empty-state">No recent articles yet. Check back soon.</p>
+        {% endfor %}
+      </div>
+
+      <aside class="about-panel">
+        <p class="eyebrow">A note from us</p>
+        <h2>{{ about.about_heading }}</h2>
+        <p>{{ about.about_description }}</p>
+        {% if social_links %}
+        <div class="about-panel__social">
+          <h3>Stay connected</h3>
+          <ul>
+            {% for link in social_links %}
+            <li><a href="{{ link.link }}" target="_blank" rel="noopener noreferrer">{{ link.platform }} <span aria-hidden="true">↗</span></a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </aside>
+    </div>
+  </section>
+</div>
+{% endblock %}

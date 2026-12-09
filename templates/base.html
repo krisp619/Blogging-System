@@ -1,0 +1,62 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ideas, reporting, and thoughtful stories from Django Blog.">
+    <title>{% block title %}Django Blog{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link href="https://getbootstrap.com/docs/4.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{% static 'css/blog.css' %}" rel="stylesheet">
+</head>
+<body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="site-header__main">
+          <a class="brand" href="{% url 'home' %}" aria-label="Django Blog home">
+            <span class="brand__symbol" aria-hidden="true">D</span>
+            <span class="brand__name">Django <span>Journal</span></span>
+          </a>
+          <form class="site-search" action="{% url 'search' %}" method="GET" role="search">
+            <label class="sr-only" for="site-search-input">Search stories</label>
+            <input id="site-search-input" type="search" name="keyword" value="{{ keyword|default:'' }}" placeholder="Search stories" aria-label="Search stories">
+            <button type="submit">Search <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="account-links">
+            {% if not user.is_authenticated %}
+            <a class="account-links__login" href="{% url 'login' %}">Log in</a>
+            <a class="account-links__register" href="{% url 'register' %}">Join us <span aria-hidden="true">↗</span></a>
+            {% else %}
+            <a class="account-links__login" href="{% url 'dashboard' %}">Dashboard</a>
+            <a class="account-links__register" href="{% url 'logout' %}">Log out</a>
+            {% endif %}
+          </div>
+        </div>
+      </header>
+
+      <div class="topic-bar">
+        <span class="topic-bar__label">Explore</span>
+        <nav class="topic-nav" aria-label="Browse by category">
+          {% for cat in categories %}
+          <a href="{% url 'posts_by_category' cat.id %}">{{ cat.category_name }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+
+      <main>
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="site-footer">
+        <a class="site-footer__brand" href="{% url 'home' %}">Django Journal</a>
+        <p>Good stories make room for better questions.</p>
+        <span>© {% now "Y" %} Django Journal</span>
+      </footer>
+    </div>
+  </body>
+</html>
