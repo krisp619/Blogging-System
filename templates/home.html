@@ -84,16 +84,13 @@
         <p class="eyebrow">A note from us</p>
         <h2>{{ about.about_heading }}</h2>
         <p>{{ about.about_description }}</p>
-        {% if social_links %}
         <div class="about-panel__social">
           <h3>Stay connected</h3>
           <ul>
-            {% for link in social_links %}
-            <li><a href="{{ link.link }}" target="_blank" rel="noopener noreferrer">{{ link.platform }} <span aria-hidden="true">↗</span></a></li>
-            {% endfor %}
+            <li><a href="https://www.linkedin.com/in/krishna-potdar-7a71b2308/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/krisp619" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
-        {% endif %}
       </aside>
     </div>
   </section>
